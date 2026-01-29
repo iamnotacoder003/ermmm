@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MY WEINER HURTS</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: white;
+      font-size: 4rem;
+      letter-spacing: 0.2em;
+      z-index: 10;
+      text-align: center;
+      text-shadow: 0 0 20px white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>MY WEINER HURTS</h1>
+
+  <!-- canvas-confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    
+    const defaults = {
+      spread: 360,
+      ticks: 220,          // how long each star lives
+      gravity: 0.3,        // slower fall
+      decay: 0.97,         // fade slower
+      startVelocity: 25,
+      shapes: ["star"],
+      colors: [
+        "#ff0000",
+        "#ff7f00",
+        "#ffff00",
+        "#00ff00",
+        "#0000ff",
+        "#4b0082",
+        "#9400d3"
+      ]
+    };
+
+   
+    function shoot() {
+      confetti({
+        ...defaults,
+        particleCount: 20,
+        scalar: 1.2
+      });
+
+      confetti({
+        ...defaults,
+        particleCount: 6,
+        scalar: 0.75,
+        shapes: ["circle"]
+      });
+    }
+
+
+    const duration = 10000; // ms
+    const end = Date.now() + duration;
+
+    const interval = setInterval(() => {
+      shoot();
+
+      if (Date.now() > end) {
+        clearInterval(interval);
+      }
+    }, 250);
+  </script>
+
+</body>
+</html>
